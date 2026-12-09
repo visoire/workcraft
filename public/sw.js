@@ -18,10 +18,10 @@
 
 // Bump VERSION when the workspace changes in a way old caches must not survive, and APPS with every
 // app release (public/releases.json): activate deletes every cache with another name, so the old
-// WebAssembly binaries leave the device at once. apps-v5: WordCraft 0.18.1, GridCraft 0.19.1, DeckCraft 0.18.1, PdfCraft 0.21.1.
+// WebAssembly binaries leave the device at once. apps-v6: WordCraft 0.21.0, GridCraft 0.20.0, DeckCraft 0.20.0, PdfCraft 0.23.2.
 const VERSION = 'workcraft-v7';
 const SHELL = `${VERSION}-shell`;
-const APPS = 'workcraft-apps-v5';
+const APPS = 'workcraft-apps-v6';
 const FLAGS = 'workcraft-flags';
 const APP_IDS = ['wordcraft', 'gridcraft', 'deckcraft', 'pdfcraft'];
 const BASE = new URL('./', self.location).href;

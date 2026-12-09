@@ -43,14 +43,14 @@ want in a public history: it is part of every commit for good.
 
 Other things to know:
 
-- Line endings: `.gitattributes` stores text files with LF (`* text=auto`) and keeps `versions/` byte for byte (`-text`), because the four web apps there are loaded with
+- Line endings: `.gitattributes` stores text files with LF (`* text=auto`) and keeps `versions/` byte for byte (`-text`) for anyone who tracks it locally, because the four office web apps there are loaded with
   Subresource Integrity checks. A warning "LF will be replaced by CRLF" on Windows is normal.
 - Files that are local scratch and must not be published are listed in `.gitignore` (`scripts/gen-fahrschule.mjs`, `scripts/read-all-pdfs.mjs`: private
   documents of one person; they were never committed). `publish.ps1 check` also looks for personal home paths, keys and tokens.
 - This repository is written from the private monorepo `visoire/workcraft-monorepo` (`scripts/split-repos.mjs`). Changes made here must be carried back
   there, or the next split overwrites them.
-- `versions/` holds the four engine web builds (about 190 MB in total, the largest file 58 MB) and is tracked on purpose. Every file is under GitHub's 100 MB
-  limit; the first push is large, so use a good connection. The other web builds, source trees and archives are git-ignored local data.
+- `versions/` is not tracked (since 2026-12): the office web builds are over 330 MB and two engines have a wasm over GitHub's 100 MB limit (WordCraft 0.21.0,
+  PdfCraft 0.23.2). `public/releases.json` pins the office versions and `npm run apps:fetch -- --yes` installs every app before `npm run build` and `npm run pack:release`.
 - The old internal changelog (alpha 1 to 20) is not in the public `CHANGELOG.md`. A copy is kept in the `archive/` folder next to the two project folders.
 
 ## 2. One-time setup on your computer

@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 process.env.WORKCRAFT_HOME = mkdtempSync(join(tmpdir(), 'wc-ai-'));
@@ -63,7 +63,24 @@ test('craft apps: 19 apps with a CLI, document suite on by default, live bridge 
   assert.deepEqual(craft.liveMcpArgs('solidcraft', 7994), ['mcp', '--connect', '127.0.0.1:7994']);
   assert.deepEqual(craft.mcpArgs({ id: 'solidcraft', extra: ['--headless'], livePort: null }), ['mcp', '--headless']);
   assert.deepEqual(craft.mcpArgs({ id: 'craft-anything', extra: ['--restricted'], livePort: null }), ['mcp', '--restricted']);
-  assert.deepEqual(craft.mcpArgs({ id: 'anicraft', extra: [], livePort: null }), ['mcp']);
+  // anicraft-cli 0.3.0 refuses mcp without both automation roots, also with --bridge
+  const roots = ['--automation-read-root', homedir(), '--automation-write-root', homedir()];
+  assert.deepEqual(craft.mcpArgs({ id: 'anicraft', extra: [], livePort: null }), ['mcp', ...roots]);
+  assert.deepEqual(craft.mcpArgs({ id: 'anicraft', extra: [], livePort: 9878 }), ['mcp', '--bridge', '9878', ...roots]);
+  assert.equal(craft.CRAFT_APPS.find((a) => a.id === 'anicraft')?.port, 9878);
+  // the ArtCraft Launcher installs nine of its apps in <Program Files>\ArtCraft\<App>
+  if (process.platform === 'win32') {
+    const pf = mkdtempSync(join(tmpdir(), 'wc-pf-'));
+    mkdirSync(join(pf, 'ArtCraft', 'AniCraft'), { recursive: true });
+    writeFileSync(join(pf, 'ArtCraft', 'AniCraft', 'anicraft-cli.exe'), '');
+    const saved = { ProgramFiles: process.env.ProgramFiles, ProgramW6432: process.env.ProgramW6432, LOCALAPPDATA: process.env.LOCALAPPDATA, PATH: process.env.PATH };
+    Object.assign(process.env, { ProgramFiles: pf, ProgramW6432: pf, LOCALAPPDATA: pf, PATH: '' });
+    try {
+      assert.equal(craft.findCli(craft.CRAFT_APPS.find((a) => a.id === 'anicraft')!), join(pf, 'ArtCraft', 'AniCraft', 'anicraft-cli.exe'));
+    } finally {
+      for (const [k, v] of Object.entries(saved)) if (v === undefined) delete process.env[k]; else process.env[k] = v;
+    }
+  }
   assert.equal(craft.mcpArgs({ id: 'texturecraft', extra: [], livePort: null })[1], '--automation-read-root');
   assert.equal(craft.lookupApp('Craft Anything')?.id, 'craft-anything');
   assert.equal(new Set(craft.CRAFT_APPS.map((a) => a.port).filter(Boolean)).size, craft.CRAFT_APPS.filter((a) => a.port).length, 'no two apps share a control port');
@@ -77,7 +94,10 @@ test('craft apps: 19 apps with a CLI, document suite on by default, live bridge 
   assert.deepEqual(craft.liveMcpArgs('figcraft', 7989), ['mcp', '--attach', '7989']);
   assert.deepEqual(craft.liveMcpArgs('lightcraft', 7980), ['mcp', '--connect', '127.0.0.1:7980', '--compact']);
   assert.deepEqual(craft.mcpArgs({ id: 'pdfcraft', extra: ['--compact'], livePort: null }), ['mcp', '--compact']);
-  assert.deepEqual(craft.mcpArgs({ id: 'wordcraft', extra: [], livePort: 7981 }), ['mcp', '--connect', '127.0.0.1:7981']);
+  // wordcraft-cli 0.21.0: --connect is ignored (the CLI finds the window), mcp refuses to start without both roots
+  const wroots = ['--automation-read-root', homedir(), '--automation-write-root', homedir()];
+  assert.deepEqual(craft.mcpArgs({ id: 'wordcraft', extra: [], livePort: 7981 }), ['mcp', ...wroots]);
+  assert.deepEqual(craft.mcpArgs({ id: 'wordcraft', extra: [], livePort: null }), ['mcp', ...wroots]);
   assert.equal(craft.lookupApp('Word')?.id, 'wordcraft');
   assert.equal(craft.lookupApp('CADCraft')?.id, 'cadcraft');
   assert.equal(craft.lookupApp('excel'), undefined);

@@ -1,5 +1,7 @@
-// npm run apps:fetch: adds the official web builds of the other Craft apps (everything in
-// src/ecosystems/catalog.json except the four office apps, which come from public/releases.json).
+// npm run apps:fetch: adds the official web builds of every Craft app in src/ecosystems/catalog.json. The four office apps
+// (WordCraft, GridCraft, DeckCraft, PdfCraft) are pinned in public/releases.json and installed byte for byte into
+// versions/<app>-web-<ver>/ (installOffice); the others take the newest build and are recorded in public/web-builds.json.
+// No web build is tracked in Git: an engine can be over GitHub's 100 MB file limit (WordCraft 0.21.0, PdfCraft 0.23.2).
 //
 //   npm run apps:fetch                 list what is available and what is installed (reads GitHub, downloads nothing)
 //   npm run apps:fetch -- --yes        download and install the newest build of every app that has one
@@ -62,6 +64,16 @@ const maxMb = Number(value('max-mb') ?? 300);
 const MANIFEST_NOTE = 'Written by scripts/fetch-apps.mjs (npm run apps:fetch or apps:import). The folders under versions/web-builds/ are not tracked; a fresh clone runs one of the commands once.';
 const mb = (n) => `${(n / 1048576).toFixed(1)} MB`;
 
+/**
+ * A manifest entry with `held` keeps its build: a newer one was tried and does not start in a panel (the reason is in `held`).
+ * Naming the app with --app takes the newer build anyway (and drops the hold, since the new entry has none).
+ */
+export function isHeld(cur, id, version) {
+  if (!cur?.held || cur.version === version || only?.includes(id)) return false;
+  console.log(`${id.padEnd(18)} held at ${cur.version}, newer ${version} not taken: ${cur.held} (name it with --app ${id} to take it)`);
+  return true;
+}
+
 export const readManifest = () => (existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : { builds: [] });
 
 async function github(path) {
@@ -118,8 +130,10 @@ export function relativizeRootPaths(html, files) {
   return html.replace(/(["'(])\/([\w.-]+\.(?:js|mjs|wasm|css|png|jpg|webp|svg|ico|json|webmanifest))(?=["')?#])/g, (m, q, name) => (roots.has(name) ? `${q}./${name}` : m));
 }
 
-/** Zip entries to files: refuses path traversal and absolute paths, drops brand/ folders, strips one wrapping folder. */
-export function safeEntries(files) {
+/** Zip entries to files: refuses path traversal and absolute paths, drops brand/ folders, strips one wrapping folder.
+ *  keepHostFiles keeps .htaccess, _headers and precompressed copies: the office builds are installed byte for byte (the release
+ *  test checks .htaccess and the licences), the others without them. */
+export function safeEntries(files, { keepHostFiles = false } = {}) {
   const names = Object.keys(files).filter((n) => !n.endsWith('/'));
   for (const n of names) {
     if (n.startsWith('/') || /^[a-zA-Z]:/.test(n) || n.split('/').includes('..') || n.includes('\\')) throw new Error(`unsafe path in the zip: ${n}`);
@@ -133,7 +147,7 @@ export function safeEntries(files) {
     out.push({ name: n, rel });
   }
   const all = out.map((e) => e.rel);
-  for (let i = out.length - 1; i >= 0; i--) if (isHostFile(out[i].rel, all)) out.splice(i, 1);
+  if (!keepHostFiles) for (let i = out.length - 1; i >= 0; i--) if (isHostFile(out[i].rel, all)) out.splice(i, 1);
   if (!out.some((e) => e.rel === 'index.html')) throw new Error('the zip has no index.html: it is not a web build');
   return out;
 }
@@ -243,6 +257,7 @@ async function importLocal(from) {
     const files = localFiles(srcFolder);
     const bytes = files.reduce((s, f) => s + statSync(join(srcFolder, f)).size, 0);
     const cur = have.get(b.app);
+    if (isHeld(cur, b.app, b.version)) continue;
     const present = cur && existsSync(join(OUT, cur.dir, 'index.html'));
     const state = present && cur.version === b.version ? 'installed' : present ? `installed ${cur.version}, newer ${b.version}` : 'not installed';
     console.log(`${b.app.padEnd(18)} ${b.version.padEnd(12)} ${mb(bytes).padStart(9)}  ${files.length} files  [${state}]`);
@@ -300,9 +315,75 @@ async function download(url) {
   return new Uint8Array(await res.arrayBuffer());
 }
 
+/**
+ * The four office apps: the version is pinned in public/releases.json (edited by hand, tracked), the web build is not tracked
+ * (WordCraft 0.21.0 and PdfCraft 0.23.2 each have a wasm file over GitHub's 100 MB limit). This installs exactly the build
+ * releases.json names into versions/<web>/, byte for byte (host files and licences kept, brand/ dropped), checks the zip size
+ * against webZipBytes and the sha256 GitHub reports, and keeps the zip in versions/zip/artcraft/ for the downloads page.
+ * With `from`, the folder <from>/[artcraft/]<web>/ (or its zip) is used instead of GitHub.
+ */
+async function installOffice(from) {
+  const rel = JSON.parse(readFileSync(join(ROOT, 'public/releases.json'), 'utf8'));
+  const wanted = rel.apps.filter((r) => !only || only.includes(r.app));
+  if (!wanted.length) return;
+  const plan = [];
+  for (const r of wanted) {
+    const dir = join(ROOT, 'versions', r.web);
+    const present = existsSync(join(dir, 'index.html'));
+    console.log(`${r.app.padEnd(18)} ${String(r.webVersion || r.version).padEnd(12)} ${mb(r.webZipBytes).padStart(9)}  ${r.web}.zip  [${present ? 'installed' : 'not installed'}]  office, pinned in public/releases.json`);
+    if (!present || flag('force')) plan.push(r);
+  }
+  if (!flag('yes')) return plan.length;
+  for (const r of plan) {
+    const name = `${r.web}.zip`;
+    const repo = CATALOG.apps.find((a) => a.id === r.app)?.repo ?? `storytold/${r.app}`;
+    let bytes;
+    const local = from && [join(resolve(ROOT, from), 'artcraft', name), join(resolve(ROOT, from), name)].find((f) => existsSync(f));
+    if (local) {
+      process.stdout.write(`${r.app}: zip from ${local} ... `);
+      bytes = new Uint8Array(readFileSync(local));
+    } else if (from) {
+      console.log(`${r.app}: no ${name} in ${from}, skipped`);
+      continue;
+    } else {
+      const tag = `v${r.webVersion || r.version}`;
+      const asset = (await github(`/repos/${repo}/releases/tags/${tag}`)).assets?.find((a) => a.name === name);
+      if (!asset) throw new Error(`${r.app}: the release ${tag} of ${repo} has no ${name}`);
+      process.stdout.write(`${r.app}: downloading ${name} ... `);
+      bytes = await download(asset.browser_download_url);
+      if (asset.digest?.startsWith('sha256:') && createHash('sha256').update(bytes).digest('hex') !== asset.digest.slice(7)) throw new Error(`${r.app}: checksum differs from the one GitHub reports`);
+    }
+    if (bytes.length !== r.webZipBytes) throw new Error(`${r.app}: ${name} is ${bytes.length} bytes, public/releases.json says ${r.webZipBytes}`);
+    const files = unzipSync(bytes);
+    const entries = safeEntries(files, { keepHostFiles: true });
+    const final = join(ROOT, 'versions', r.web);
+    const staging = join(ROOT, 'versions', `.${r.web}.tmp`);
+    rmSync(staging, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 });
+    for (const e of entries) {
+      const target = resolve(staging, e.rel);
+      if (!target.startsWith(resolve(staging) + sep)) throw new Error(`unsafe path: ${e.rel}`);
+      mkdirSync(dirname(target), { recursive: true });
+      writeFileSync(target, files[e.name]);
+    }
+    rmSync(final, { recursive: true, force: true, maxRetries: 8, retryDelay: 250 });
+    await moveDir(staging, final);
+    mkdirSync(join(ROOT, 'versions/zip/artcraft'), { recursive: true });
+    writeFileSync(join(ROOT, 'versions/zip/artcraft', name), bytes);
+    // The previous office build goes once the new one is complete (rollback: the old releases.json from Git, then this command)
+    for (const d of readdirSync(join(ROOT, 'versions'))) if (d.startsWith(`${r.app}-web-`) && d !== r.web) rmSync(join(ROOT, 'versions', d), { recursive: true, force: true });
+    console.log(`${entries.length} files, ${mb(bytes.length)}`);
+  }
+  if (plan.length) patchApps();
+  return plan.length;
+}
+
 async function main() {
   const from = value('from');
-  if (from || flag('local')) return importLocal(from || process.env.WORKCRAFT_APPS_WEB || 'versions');
+  if (from || flag('local')) {
+    await installOffice(from || process.env.WORKCRAFT_APPS_WEB || 'versions');
+    return importLocal(from || process.env.WORKCRAFT_APPS_WEB || 'versions');
+  }
+  await installOffice();
   const apps = CATALOG.apps.filter((a) => !OFFICE.has(a.id) && (!only || only.includes(a.id)));
   const manifest = readManifest();
   const have = new Map(manifest.builds.map((b) => [b.app, b]));
@@ -316,6 +397,7 @@ async function main() {
         continue;
       }
       const cur = have.get(a.id);
+      if (isHeld(cur, a.id, pick.version)) continue;
       const present = cur && existsSync(join(OUT, cur.dir, 'index.html'));
       const state = present && cur.version === pick.version ? 'installed' : present ? `installed ${cur.version}, newer ${pick.version}` : cur ? 'recorded, folder missing' : 'not installed';
       console.log(`${a.id.padEnd(18)} ${pick.version.padEnd(12)} ${mb(pick.asset.size).padStart(9)}  ${pick.asset.name}  [${state}]${pick.prerelease ? ' (pre-release)' : ''}  ${a.license}`);
@@ -338,6 +420,7 @@ async function main() {
       const tag = ((await github(`/repos/${a.repo}/releases?per_page=5`)).find((r) => !r.draft && !r.prerelease) ?? {}).tag_name;
       const version = (tag || '').replace(/^v/, '') || '0.0.0';
       const cur = have.get(a.id);
+      if (isHeld(cur, a.id, version)) continue;
       const present = cur && existsSync(join(OUT, cur.dir, 'index.html'));
       const state = present && cur.version === version ? 'installed' : present ? `installed ${cur.version}, newer ${version}` : 'not installed';
       console.log(`${a.id.padEnd(15)} ${version.padEnd(8)} ${'pages'.padStart(9)}  ${a.pages}  [${state}]  ${a.license}`);

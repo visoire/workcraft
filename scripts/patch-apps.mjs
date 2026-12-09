@@ -121,10 +121,28 @@ function patchMailCraftDir(dir, check, report) {
   report.push({ app: 'mailcraft', state: 'ok', detail: `${wasmFile}: no Instant::now trap` });
 }
 
+/**
+ * Direct `.wasm` streaming for a build that ships the plain `.wasm` next to its `.wasm.gz`: the page's own fetch shim asks for the
+ * `.gz` first, and a host that answers a missing file with index.html made that slow or broken. Only when every `.wasm.gz` has its
+ * plain file: Paint.RS 0.8.0 ships the `.gz` alone ("The site has no plain .wasm"), and there the shim must stay, so an earlier patch
+ * of such a build is undone.
+ */
 function patchWasmGzDir(app, dir, check, report) {
   const indexPath = join(dir, 'index.html');
   if (!existsSync(indexPath)) return;
   const src = readFileSync(indexPath, 'utf8');
+  const gzOnly = readdirSync(dir).filter((f) => f.endsWith('.wasm.gz') && !existsSync(join(dir, f.slice(0, -3))));
+  if (gzOnly.length) {
+    const restored = src.replace(/(const type = types\[[^\n]*\n\s*)return fetchPlain\(input, init\);/, '$1if (!type) return fetchPlain(input, init);');
+    if (restored !== src) {
+      if (check) { report.push({ app, state: 'missing', detail: `${indexPath} streams a plain .wasm the build does not have (${gzOnly[0]})` }); return; }
+      writeFileSync(indexPath, restored, 'utf8');
+      report.push({ app, state: 'patched', detail: `index.html: the build's own .wasm.gz loader restored, no plain .wasm (${dir})` });
+    } else {
+      report.push({ app, state: 'ok', detail: `index.html: the build's own .wasm.gz loader, no plain .wasm (${dir})` });
+    }
+    return;
+  }
   let next = src.replace(/<link[^>]+href="[^"]+\.wasm\.gz"[^>]*>/g, '');
   next = next.replace(
     'if (!url.pathname.endsWith(".wasm")) return fetchPlain(input, init);',

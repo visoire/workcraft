@@ -33,7 +33,7 @@ All references to file formats—including, but not limited to, Microsoft Word d
 ## 2. Upstream Apps: Separation and License Attribution
 
 ### 2.1 Workspace and App Separation
-WorkCraft maintains a strict architectural, operational, and organizational separation between the WorkCraft workspace and the apps it hosts. The workspace has **44 apps** in its catalog: 17 from the ArtCraft team, 2 community apps from other teams (SolidCraft by tangency-labs, MailCraft by UCS-Care-Group) and 25 apps by independent developers. Appendix A lists every one with its licence and source repository.
+WorkCraft maintains a strict architectural, operational, and organizational separation between the WorkCraft workspace and the apps it hosts. The workspace has **44 apps** in its catalog: 17 from the ArtCraft team, 2 community apps from other teams (SolidCraft by tangency-labs, MailCraft by UCSLabs) and 25 apps by independent developers. Appendix A lists every one with its licence and source repository.
 
 ```
 +---------------------------------------------------------------------------------+
@@ -180,7 +180,7 @@ Taken from the app catalog of the workspace (`src/ecosystems/catalog.json`). The
 | TextureCraft | ArtCraft team | MIT OR Apache-2.0 | [storytold/texturecraft](https://github.com/storytold/texturecraft) |
 | MaterialCraft | ArtCraft team | MIT OR Apache-2.0 | [storytold/materialcraft](https://github.com/storytold/materialcraft) |
 | SolidCraft | Community (another team) | MIT OR Apache-2.0 | [tangency-labs/solidcraft](https://github.com/tangency-labs/solidcraft) |
-| MailCraft | Community (another team) | MIT OR Apache-2.0 | [UCS-Care-Group/mailcraft](https://github.com/UCS-Care-Group/mailcraft) |
+| MailCraft | Community (another team) | MIT OR Apache-2.0 | [UCSLabs/mailcraft](https://github.com/UCSLabs/mailcraft) |
 | AniCraft | ArtCraft team | MIT OR Apache-2.0 | [storytold/anicraft](https://github.com/storytold/anicraft) |
 | Craft Anything | ArtCraft team | MIT OR Apache-2.0 | [storytold/craft-anything](https://github.com/storytold/craft-anything) |
 | TraceDraw | Independent developer | MIT OR Apache-2.0 | [tracedraw/tracedraw](https://github.com/tracedraw/tracedraw) |
@@ -188,7 +188,7 @@ Taken from the app catalog of the workspace (`src/ecosystems/catalog.json`). The
 | FireCraft | Independent developer | MIT OR Apache-2.0 | [aliasfoxkde/FireCraft](https://github.com/aliasfoxkde/FireCraft) |
 | PaintCraft | Independent developer | MIT | [replicraft/PaintCraft](https://github.com/replicraft/PaintCraft) |
 | Paint.RS | Independent developer | GPL-3.0-or-later | [daijro/paint.rs](https://github.com/daijro/paint.rs) |
-| ProCraft | Independent developer | MIT OR Apache-2.0 | [artcraft-android/procraft](https://github.com/artcraft-android/procraft) |
+| ProCraft | Independent developer | MIT OR Apache-2.0 | [bearcraft-studios/procraft](https://github.com/bearcraft-studios/procraft) |
 | PixelCraft | Independent developer | MIT | [asad-albadi/PixelCraft](https://github.com/asad-albadi/PixelCraft) |
 | NoteCraft | Independent developer | MIT OR Apache-2.0 | [AlienTechSoftware/notecraft](https://github.com/AlienTechSoftware/notecraft) |
 | TextCraft | Independent developer | MIT | [cmspeedau/NoteCraft](https://github.com/cmspeedau/NoteCraft) |

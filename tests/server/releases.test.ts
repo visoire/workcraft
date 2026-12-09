@@ -53,10 +53,14 @@ test('releases.json: four apps with complete data', () => {
   }
 });
 
-test('Web builds: present, licensed, no brand assets, no CDN, theme and shim injected', () => {
-  for (const r of rels) {
+// The office web builds are not tracked (an engine can be over GitHub's 100 MB limit): `npm run apps:fetch -- --yes` installs the
+// ones public/releases.json pins. A checkout without them (CI) skips the checks that read their files.
+const officePresent = (r: Release) => existsSync(join(ROOT, officeWebDir(r), 'index.html'));
+
+test('Web builds: licensed, no brand assets, no CDN, theme and shim injected (when installed)', (t) => {
+  if (!rels.some(officePresent)) return t.skip('no office web build installed (npm run apps:fetch -- --yes)');
+  for (const r of rels.filter(officePresent)) {
     const dir = join(ROOT, officeWebDir(r));
-    assert.ok(existsSync(join(dir, 'index.html')), `${dir}/index.html`);
     const names = readdirSync(dir);
     for (const need of ['.htaccess', 'LICENSE-MIT', 'LICENSE-APACHE']) assert.ok(names.includes(need), `${r.web} has ${need}`);
     assert.ok(names.some((n) => n.endsWith('_bg.wasm')), `${r.web} has a .wasm`);
@@ -193,6 +197,7 @@ test('README: App releases table matches releases.json', () => {
     assert.ok(row!.includes(`\`${r.web}/\``), `${r.name} folder`);
     assert.ok(row!.includes(`| ${mb(r.webZipBytes)} |`), `${r.name} web zip`);
     assert.ok(row!.includes(`${(archesOf(r) as string[]).map((a) => (r.windows[a]!.bytes / 1048576).toFixed(1)).join(' / ')} MB`), `${r.name} windows sizes`);
+    if (!officePresent(r)) continue;
     const dir = join(ROOT, officeWebDir(r));
     const size = walk(dir).reduce((n, f) => n + statSync(f).size, 0);
     assert.ok(row!.includes(`(${mb(size)})`), `${r.name} web build folder size ${mb(size)}`);

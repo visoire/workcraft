@@ -19,7 +19,7 @@ file-by-file map see [AGENTS.md](../AGENTS.md); for the iPad measures see [IPADO
 | Origin (`origin`) | Apps | Notes |
 | :--- | :--- | :--- |
 | `artcraft` (17) | WordCraft, GridCraft, DeckCraft, PdfCraft, PhotoCraft, LightCraft, VectorCraft, FilmCraft, EffectCraft, SoundCraft, DesignCraft, FigCraft, CADCraft, TextureCraft, MaterialCraft, **AniCraft**, **Craft Anything** | Made by the ArtCraft team, MIT OR Apache-2.0. The four office apps run from `versions/` directly (`public/releases.json`); the others are imported into `versions/web-builds/`. AniCraft 0.2.1 has a Rust source tree but **no web build yet**, so it is listed and dimmed. |
-| `community` (2) | SolidCraft, **MailCraft** | Community apps the ArtCraft launcher lists (SolidCraft: tangency-labs, MailCraft: UCS-Care-Group), MIT OR Apache-2.0. |
+| `community` (2) | SolidCraft, **MailCraft** | Community apps the ArtCraft launcher lists (SolidCraft: tangency-labs, MailCraft: UCSLabs, earlier UCS-Care-Group), MIT OR Apache-2.0. |
 | `independent` (25) | TraceDraw, LightCraft Classic, FireCraft, PaintCraft, Paint.RS, ProCraft, PixelCraft, NoteCraft, TextCraft, MatCraft, Picasso Suite, Align, SubCraft, ClothCraft, HumanMotionCraft, OxyBrush, Retake, Lemon Studio, Honeydew, Suhina, Pro Wave, OxiGuitar, Transit, MixStudio, EarthCraft | Third-party apps of a public collection of independent apps (see SOURCES.md) (`tools.yaml`), each with its own repository and licence: MIT, MIT OR Apache-2.0 or **GPL-3.0** (Paint.RS, Picasso Suite, Align, HumanMotionCraft, Retake, Lemon Studio, Honeydew, Suhina, Pro Wave, OxiGuitar). They are fetched on your machine, never committed, and the launcher shows the licence. They are web apps only: no CLI, no MCP server of their own. |
 
 `channel` says how a web build is obtained:
@@ -148,7 +148,8 @@ versions/
 ```
 
 On 2026-11-12 it holds 19 source trees and 19 web builds (all but AniCraft; the ArtCraft Launcher's web build is there too and is
-not an app of the catalog). Only the four office web builds are tracked in Git; everything else is local (`.gitignore`).
+not an app of the catalog). Nothing in `versions/` is tracked in Git (since 2026-12 the office web builds neither: two of them have a wasm over 100 MB);
+`npm run apps:fetch -- --yes` installs all of them (`.gitignore`).
 
 ```bash
 npm run versions                           # offline: what versions/ holds against releases.json and web-builds.json
@@ -177,6 +178,11 @@ npm run apps:fetch -- --yes --force        # install again
 ```
 
 Both routes apply the same rules and write the same manifest.
+
+- A manifest entry with `held` (a reason) keeps its build: a newer one was tried and does not start in a panel. Both
+  commands skip it and print the reason; naming the app with `--app <id>` takes the newer build and drops the hold.
+  Held on 2026-12-09: ProCraft 0.0.6-beta, PixelCraft 0.4.1, Pro Wave 0.2.2 and Suhina 0.0.1 (their newer OpenPlayground
+  head builds panic while they start). Check with `npm run apps:audit-panels` before you lift a hold.
 
 - Each app's repository is in the catalog (`repo`). The asset is `<app>-web-<version>.zip` of the newest stable release (else
   the newest pre-release), or the app's own `asset` regex, the same convention the upstream collection builds on.
@@ -329,5 +335,5 @@ file or idea taken and where it lives here. Short version:
 | [ranuts/document](https://github.com/ranuts/document) (AGPL-3.0) | idea only: reopen recent work from the browser, local-first editing, agent tools in the browser; no code, AGPL-3.0 does not fit MIT OR Apache-2.0 | `src/storage/recent.ts` |
 | [ONLYOFFICE](https://github.com/ONLYOFFICE/web-apps) web-apps, DocumentServer, DesktopEditors (AGPL-3.0) | studied for touch and mobile editor ideas; nothing copied | none |
 | [visoire/workcraft-ai](https://github.com/visoire/workcraft-ai) | the app registry (`spec.rs`): formats, aliases, specialist kinds | `catalog.json`, `lookupApp` |
-| [storytold/*](https://github.com/storytold) app repositories, [UCS-Care-Group/mailcraft](https://github.com/UCS-Care-Group/mailcraft), [tangency-labs/solidcraft](https://github.com/tangency-labs/solidcraft) | the web builds and the CLI flags of the MCP servers | `versions/`, `versions/web-builds/`, `src/server/craft.ts` |
+| [storytold/*](https://github.com/storytold) app repositories, [UCSLabs/mailcraft](https://github.com/UCSLabs/mailcraft), [tangency-labs/solidcraft](https://github.com/tangency-labs/solidcraft) | the web builds and the CLI flags of the MCP servers | `versions/`, `versions/web-builds/`, `src/server/craft.ts` |
 | [cjpais/Handy](https://github.com/cjpais/Handy) | offline voice input (earlier alpha) | `src/server/voice.ts` |

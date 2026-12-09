@@ -48,7 +48,9 @@ export const CRAFT_APPS: CraftApp[] = [
   { id: 'texturecraft', name: 'TextureCraft', kind: '3D textures', extra: [], live: true, port: 7992 },
   { id: 'materialcraft', name: 'MaterialCraft', kind: 'Materials', extra: [], live: true, port: 7993 },
   { id: 'solidcraft', name: 'SolidCraft', kind: '3D CAD', extra: ['--headless'], live: true, port: 7994 },
-  { id: 'anicraft', name: 'AniCraft', kind: 'Animation', extra: [], live: false },
+  // anicraft-cli 0.3.0: mcp refuses to start without --automation-read-root and --automation-write-root (also with
+  // --bridge); the window opened with `anicraft --control <port>` listens on 9878 by default.
+  { id: 'anicraft', name: 'AniCraft', kind: 'Animation', extra: [], live: true, port: 9878 },
   { id: 'craft-anything', name: 'Craft Anything', kind: 'Reverse engineering', extra: ['--restricted'], live: false },
 ];
 
@@ -70,7 +72,8 @@ function candidates(bin: string, appName: string): string[] {
   if (process.platform === 'win32') {
     for (const v of ['ProgramFiles', 'ProgramW6432', 'LOCALAPPDATA']) {
       const base = process.env[v];
-      if (base) out.push(join(base, appName, exe(bin)), join(base, 'Programs', appName, exe(bin)));
+      // The ArtCraft Launcher installs most of its apps one level down, in <Program Files>\ArtCraft\<App>
+      if (base) out.push(join(base, appName, exe(bin)), join(base, 'ArtCraft', appName, exe(bin)), join(base, 'Programs', appName, exe(bin)));
     }
   } else if (process.platform === 'darwin') out.push(join('/Applications', `${appName}.app`, 'Contents', 'MacOS', exe(bin)));
   for (const d of (process.env.PATH || '').split(delimiter)) if (d) out.push(join(d, exe(bin)));
@@ -133,13 +136,19 @@ export function liveMcpArgs(id: string, port: number): string[] {
   if (id === 'filmcraft') return ['mcp', '--bridge', `127.0.0.1:${port}`];
   if (id === 'effectcraft' || id === 'texturecraft' || id === 'materialcraft') return ['mcp', '--bridge', String(port)];
   if (id === 'figcraft') return ['mcp', '--attach', String(port)];
+  if (id === 'anicraft') return ['mcp', '--bridge', String(port), ...homeRoots()];
+  // wordcraft-cli 0.21.0 ignores the deprecated --connect and finds the window itself; mcp still needs the roots
+  if (id === 'wordcraft') return ['mcp', ...homeRoots()];
   return ['mcp', '--connect', `127.0.0.1:${port}`];
 }
+
+/** The automation roots WorkCraft gives an app's CLI: read and write inside the home folder. */
+const homeRoots = () => ['--automation-read-root', homedir(), '--automation-write-root', homedir()];
 
 /** Arguments of the MCP server of a found app: live when its window runs with a control port, else headless on files. */
 export function mcpArgs(f: Pick<FoundApp, 'id' | 'extra' | 'livePort'>): string[] {
   if (f.livePort) return liveMcpArgs(f.id, f.livePort);
-  if (['photocraft', 'figcraft', 'texturecraft', 'materialcraft'].includes(f.id)) return ['mcp', '--automation-read-root', homedir(), '--automation-write-root', homedir()];
+  if (['wordcraft', 'photocraft', 'figcraft', 'texturecraft', 'materialcraft', 'anicraft'].includes(f.id)) return ['mcp', ...homeRoots()];
   return ['mcp', ...f.extra];
 }
 

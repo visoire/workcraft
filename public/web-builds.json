@@ -3,178 +3,178 @@
   "builds": [
     {
       "app": "align",
-      "version": "0.3.3",
-      "dir": "align-web-0.3.3",
-      "bytes": 3057370,
-      "source": "local: versions/independent",
-      "fetched": "2026-11-12",
-      "note": "Version corrected on 2026-11-18 from the placeholder 0.1.0 to the version of the source tree this build belongs to."
+      "version": "0.4.0",
+      "dir": "align-web-0.4.0",
+      "bytes": 3527636,
+      "source": "https://github.com/daijro/OpenPlayground/releases/download/builds/pluraleyes-head-ea8712e-76724431.zip",
+      "fetched": "2026-12-09",
+      "upstream": "https://github.com/FedyaLight/align/commit/ea8712e64514bc3eed02c3ead0ef195e8608e97e"
     },
     {
       "app": "anicraft",
-      "version": "0.2.1",
-      "dir": "anicraft-web-0.2.1",
-      "bytes": 10769977,
-      "source": "local: versions/artcraft",
-      "fetched": "2026-11-12"
+      "version": "0.3.0",
+      "dir": "anicraft-web-0.3.0",
+      "bytes": 30150975,
+      "source": "https://github.com/daijro/OpenPlayground/releases/download/builds/animate-head-fcc642f-c143cb0e.zip",
+      "fetched": "2026-12-09",
+      "upstream": "https://github.com/storytold/anicraft/commit/fcc642ffba374201a6da53afd755ed24a64a9ce1"
     },
     {
       "app": "cadcraft",
-      "version": "0.20.1",
-      "dir": "cadcraft-web-0.20.1",
-      "bytes": 31131700,
-      "source": "local: versions",
-      "fetched": "2026-11-12"
+      "version": "0.21.0",
+      "dir": "cadcraft-web-0.21.0",
+      "bytes": 48628144,
+      "source": "https://github.com/storytold/cadcraft/releases/tag/v0.21.0",
+      "fetched": "2026-12-09"
     },
     {
       "app": "clothcraft",
       "version": "0.1.0",
       "dir": "clothcraft-web-0.1.0",
-      "bytes": 11984626,
-      "source": "local: versions/independent",
-      "fetched": "2026-11-12"
+      "bytes": 12023172,
+      "source": "https://github.com/daijro/OpenPlayground/releases/download/builds/marvelous-designer-head-16761c5-5e622bd5.zip",
+      "fetched": "2026-12-09",
+      "upstream": "https://github.com/erythrofr/ClothCraft/commit/16761c55600342334a2fd585c80f9fe811c2b20c"
     },
     {
       "app": "craft-anything",
-      "version": "0.6.1",
-      "dir": "craft-anything-web-0.6.1",
-      "bytes": 6336864,
-      "source": "local: versions",
-      "fetched": "2026-11-12"
+      "version": "0.7.0",
+      "dir": "craft-anything-web-0.7.0",
+      "bytes": 6572820,
+      "source": "https://github.com/storytold/craft-anything/releases/tag/v0.7.0",
+      "fetched": "2026-12-09"
     },
     {
       "app": "designcraft",
-      "version": "0.20.1",
-      "dir": "designcraft-web-0.20.1",
-      "bytes": 66453020,
-      "source": "local: versions",
-      "fetched": "2026-11-12"
+      "version": "0.22.0",
+      "dir": "designcraft-web-0.22.0",
+      "bytes": 78445032,
+      "source": "https://github.com/storytold/designcraft/releases/tag/v0.22.0",
+      "fetched": "2026-12-09"
     },
     {
       "app": "earthcraft",
       "version": "0.2.0",
       "dir": "earthcraft-web-0.2.0",
-      "bytes": 16058247,
-      "source": "local: versions/independent",
-      "fetched": "2026-11-12",
-      "note": "Version corrected on 2026-11-18 from the placeholder 0.1.0 to the version of the source tree this build belongs to."
+      "bytes": 16067771,
+      "source": "https://github.com/daijro/OpenPlayground/releases/download/builds/google-earth-head-559438c-cbfba874.zip",
+      "fetched": "2026-12-09",
+      "upstream": "https://github.com/therichronicles/EarthCraft/commit/559438c89db7fda0f84f55e05bec2e7eb673ff88"
     },
     {
       "app": "effectcraft",
-      "version": "0.24.1",
-      "dir": "effectcraft-web-0.24.1",
-      "bytes": 76128561,
-      "source": "local: versions",
-      "fetched": "2026-11-12"
+      "version": "0.26.0",
+      "dir": "effectcraft-web-0.26.0",
+      "bytes": 96433284,
+      "source": "https://github.com/storytold/effectcraft/releases/tag/v0.26.0",
+      "fetched": "2026-12-09"
     },
     {
       "app": "figcraft",
-      "version": "0.18.1",
-      "dir": "figcraft-web-0.18.1",
-      "bytes": 25885813,
-      "source": "local: versions",
-      "fetched": "2026-11-12"
+      "version": "0.20.0",
+      "dir": "figcraft-web-0.20.0",
+      "bytes": 26513525,
+      "source": "https://github.com/storytold/figcraft/releases/tag/v0.20.0",
+      "fetched": "2026-12-09"
     },
     {
       "app": "filmcraft",
-      "version": "0.20.1",
-      "dir": "filmcraft-web-0.20.1",
-      "bytes": 50316937,
-      "source": "local: versions",
-      "fetched": "2026-11-12"
+      "version": "0.21.1",
+      "dir": "filmcraft-web-0.21.1",
+      "bytes": 70344194,
+      "source": "https://github.com/storytold/filmcraft/releases/tag/v0.21.1",
+      "fetched": "2026-12-09"
     },
     {
       "app": "firecraft",
-      "version": "0.2.5",
-      "dir": "firecraft-web-0.2.5",
-      "bytes": 7174826,
-      "source": "https://github.com/aliasfoxkde/FireCraft/releases/tag/v0.2.5",
-      "fetched": "2026-11-12",
-      "fixes": [
-        "relative-paths"
-      ]
+      "version": "0.3.18",
+      "dir": "firecraft-web-0.3.18",
+      "bytes": 14073882,
+      "source": "https://github.com/aliasfoxkde/FireCraft/releases/tag/v0.3.18",
+      "fetched": "2026-12-09"
     },
     {
       "app": "honeydew",
-      "version": "0.5.5",
-      "dir": "honeydew-web-0.5.5",
-      "bytes": 1426401409,
-      "source": "https://github.com/daijro/honeydew/releases/tag/v0.5.5",
-      "fetched": "2026-11-21"
+      "version": "0.5.6",
+      "dir": "honeydew-web-0.5.6",
+      "bytes": 758573721,
+      "source": "https://github.com/daijro/honeydew/releases/tag/v0.5.6",
+      "fetched": "2026-12-09"
     },
     {
       "app": "humanmotioncraft",
       "version": "0.3.0",
       "dir": "humanmotioncraft-web-0.3.0",
-      "bytes": 62164933,
-      "source": "local: versions/independent",
-      "fetched": "2026-11-12",
-      "note": "Version corrected on 2026-11-18 from the placeholder 0.1.0 to the version of the source tree this build belongs to."
+      "bytes": 62194776,
+      "source": "https://github.com/daijro/OpenPlayground/releases/download/builds/cascadeur-head-5eda21e-72465f6a.zip",
+      "fetched": "2026-12-09",
+      "upstream": "https://github.com/YalKouassi/HumanMotionCraft/commit/5eda21e0be7e2c9912b204eabb1a5d79ecd90d06"
     },
     {
       "app": "lemon-studio",
       "version": "0.0.1-web.26",
       "dir": "lemon-studio-web-0.0.1-web.26",
-      "bytes": 10464868,
+      "bytes": 18955132,
       "source": "https://github.com/daijro/Lemon-Studio-web/releases/tag/v0.0.1-web.26",
-      "fetched": "2026-11-12"
+      "fetched": "2026-12-09"
     },
     {
       "app": "lightcraft",
-      "version": "0.21.1",
-      "dir": "lightcraft-web-0.21.1",
-      "bytes": 53309612,
-      "source": "local: versions",
-      "fetched": "2026-11-12"
+      "version": "0.22.0",
+      "dir": "lightcraft-web-0.22.0",
+      "bytes": 58966369,
+      "source": "https://github.com/storytold/lightcraft/releases/tag/v0.22.0",
+      "fetched": "2026-12-09"
     },
     {
       "app": "lightcraft-classic",
-      "version": "26.47.2",
-      "dir": "lightcraft-classic-web-26.47.2",
-      "bytes": 111239673,
-      "source": "https://github.com/emmertex/chromaforge/releases/tag/v26.47.2",
-      "fetched": "2026-11-21"
+      "version": "26.49.3",
+      "dir": "lightcraft-classic-web-26.49.3",
+      "bytes": 127038960,
+      "source": "https://github.com/emmertex/chromaforge/releases/tag/v26.49.3",
+      "fetched": "2026-12-09"
     },
     {
       "app": "mailcraft",
-      "version": "0.14.0",
-      "dir": "mailcraft-web-0.14.0",
-      "bytes": 13992339,
-      "source": "https://github.com/UCS-Care-Group/mailcraft/releases/tag/v0.14.0",
-      "fetched": "2026-11-21"
+      "version": "0.17.0",
+      "dir": "mailcraft-web-0.17.0",
+      "bytes": 59331258,
+      "source": "https://github.com/UCSLabs/mailcraft/releases/tag/v0.17.0",
+      "fetched": "2026-12-09"
     },
     {
       "app": "matcraft",
       "version": "0.1.0",
       "dir": "matcraft-web-0.1.0",
-      "bytes": 12479403,
-      "source": "local: versions/independent",
-      "fetched": "2026-11-12"
+      "bytes": 13922764,
+      "source": "https://github.com/daijro/OpenPlayground/releases/download/builds/matlab-head-3c958f4-c08def18.zip",
+      "fetched": "2026-12-09",
+      "upstream": "https://github.com/NibrasAz7/matcraft/commit/3c958f468575cb97511760e252c5c7cc32bfd4df"
     },
     {
       "app": "materialcraft",
-      "version": "0.4.1",
-      "dir": "materialcraft-web-0.4.1",
-      "bytes": 14452891,
-      "source": "local: versions",
-      "fetched": "2026-11-12"
+      "version": "0.5.0",
+      "dir": "materialcraft-web-0.5.0",
+      "bytes": 30777013,
+      "source": "https://github.com/storytold/materialcraft/releases/tag/v0.5.0",
+      "fetched": "2026-12-09"
     },
     {
       "app": "mixstudio",
       "version": "0.30.0-beta",
       "dir": "mixstudio-web-0.30.0-beta",
-      "bytes": 6304521,
-      "source": "local: versions/independent",
-      "fetched": "2026-11-12",
-      "note": "Version corrected on 2026-11-18 from the placeholder 0.1.0 to the version of the source tree this build belongs to."
+      "bytes": 6334278,
+      "source": "https://github.com/daijro/OpenPlayground/releases/download/builds/dj-studio-head-164de77-a0883964.zip",
+      "fetched": "2026-12-09",
+      "upstream": "https://github.com/soulspin/MixStudio/commit/164de77be8132b816d307f6214af739b4b368891"
     },
     {
       "app": "notecraft",
-      "version": "0.0.14",
-      "dir": "notecraft-web-0.0.14",
-      "bytes": 53335761,
-      "source": "local: versions/independent",
-      "fetched": "2026-11-17"
+      "version": "0.0.31",
+      "dir": "notecraft-web-0.0.31",
+      "bytes": 124078098,
+      "source": "https://github.com/AlienTechSoftware/notecraft/releases/tag/v0.0.31",
+      "fetched": "2026-12-09"
     },
     {
       "app": "oxiguitar",
@@ -187,47 +187,49 @@
     },
     {
       "app": "oxybrush",
-      "version": "4.0.0-beta.16",
-      "dir": "oxybrush-web-4.0.0-beta.16",
-      "bytes": 15391697,
-      "source": "local: versions/independent",
-      "fetched": "2026-11-17"
+      "version": "5.0.1",
+      "dir": "oxybrush-web-5.0.1",
+      "bytes": 19540195,
+      "source": "https://github.com/daijro/OpenPlayground/releases/download/builds/zbrush-head-5b7a92e-65fc7991.zip",
+      "fetched": "2026-12-09",
+      "upstream": "https://github.com/crisprintsstuff/OxyBrush/commit/5b7a92e87bf8decc1a23671c235e047a7db6913c"
     },
     {
       "app": "paintcraft",
       "version": "0.2.0",
       "dir": "paintcraft-web-0.2.0",
-      "bytes": 33978331,
-      "source": "local: versions/independent",
-      "fetched": "2026-11-12",
-      "note": "Version corrected on 2026-11-18 from the placeholder 0.1.0 to the version of the source tree this build belongs to."
+      "bytes": 34310636,
+      "source": "https://github.com/daijro/OpenPlayground/releases/download/builds/mspaint-head-b059492-85a784ec.zip",
+      "fetched": "2026-12-09",
+      "upstream": "https://github.com/replicraft/PaintCraft/commit/b059492cfa4ed8d762fadd534304786b163b0f17"
     },
     {
       "app": "paintrs",
       "version": "0.8.0",
       "dir": "paintrs-web-0.8.0",
-      "bytes": 122619030,
+      "bytes": 128006095,
       "source": "https://github.com/daijro/paint.rs/releases/tag/v0.8.0",
-      "fetched": "2026-11-21"
+      "fetched": "2026-12-09"
     },
     {
       "app": "photocraft",
-      "version": "0.23.1",
-      "dir": "photocraft-web-0.23.1",
-      "bytes": 16372476,
-      "source": "local: versions",
-      "fetched": "2026-11-12",
+      "version": "0.24.4",
+      "dir": "photocraft-web-0.24.4",
+      "bytes": 33875283,
+      "source": "https://github.com/storytold/photocraft/releases/tag/v0.24.4",
+      "fetched": "2026-12-09",
       "fixes": [
         "app-snippets"
       ]
     },
     {
       "app": "picasso-suite",
-      "version": "0.8.0",
-      "dir": "picasso-suite-web-0.8.0",
-      "bytes": 9330655,
-      "source": "local: versions/independent",
-      "fetched": "2026-11-17"
+      "version": "0.9.1",
+      "dir": "picasso-suite-web-0.9.1",
+      "bytes": 9330386,
+      "source": "https://github.com/daijro/OpenPlayground/releases/download/builds/davinci-resolve-head-d021e3f-9866ba60.zip",
+      "fetched": "2026-12-09",
+      "upstream": "https://github.com/fabox-os/Picasso-Suite/commit/d021e3f2bc889a7551d7b24eb72975d6d2afd07a"
     },
     {
       "app": "pixelcraft",
@@ -236,7 +238,8 @@
       "bytes": 6623216,
       "source": "local: versions/independent",
       "fetched": "2026-11-12",
-      "note": "Version corrected on 2026-11-18 from the placeholder 0.1.0 to the version of the source tree this build belongs to."
+      "note": "Version corrected on 2026-11-18 from the placeholder 0.1.0 to the version of the source tree this build belongs to.",
+      "held": "0.12.0 (OpenPlayground head build) panics at start: it starts a thread, which the browser build cannot"
     },
     {
       "app": "procraft",
@@ -244,7 +247,8 @@
       "dir": "procraft-web-0.0.6-beta",
       "bytes": 34532484,
       "source": "local: versions/independent",
-      "fetched": "2026-11-17"
+      "fetched": "2026-11-17",
+      "held": "0.0.8-beta (OpenPlayground head build) panics at start: no process id on this platform"
     },
     {
       "app": "prowave",
@@ -253,7 +257,8 @@
       "bytes": 15154207,
       "source": "local: versions/independent",
       "fetched": "2026-11-12",
-      "note": "Version corrected on 2026-11-18 from the placeholder 0.1.0 to the version of the source tree this build belongs to."
+      "note": "Version corrected on 2026-11-18 from the placeholder 0.1.0 to the version of the source tree this build belongs to.",
+      "held": "0.3.3 (OpenPlayground head build) panics at start: it starts a thread, which the browser build cannot"
     },
     {
       "app": "retake",
@@ -266,27 +271,27 @@
     },
     {
       "app": "solidcraft",
-      "version": "0.45.0",
-      "dir": "solidcraft-web-0.45.0",
-      "bytes": 83517675,
-      "source": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.45.0",
-      "fetched": "2026-11-21"
+      "version": "0.59.0",
+      "dir": "solidcraft-web-0.59.0",
+      "bytes": 249985633,
+      "source": "https://github.com/tangency-labs/solidcraft/releases/tag/v0.59.0",
+      "fetched": "2026-12-09"
     },
     {
       "app": "soundcraft",
-      "version": "0.20.1",
-      "dir": "soundcraft-web-0.20.1",
-      "bytes": 19355097,
-      "source": "local: versions",
-      "fetched": "2026-11-12"
+      "version": "0.21.0",
+      "dir": "soundcraft-web-0.21.0",
+      "bytes": 31648481,
+      "source": "https://github.com/storytold/soundcraft/releases/tag/v0.21.0",
+      "fetched": "2026-12-09"
     },
     {
       "app": "subcraft",
-      "version": "0.4.5",
-      "dir": "subcraft-web-0.4.5",
+      "version": "0.8.1",
+      "dir": "subcraft-web-0.8.1",
       "bytes": 17708676,
       "source": "https://aalzard.github.io/subcraft/",
-      "fetched": "2026-11-21"
+      "fetched": "2026-12-09"
     },
     {
       "app": "suhina",
@@ -295,49 +300,50 @@
       "bytes": 31340885,
       "source": "local: versions/independent",
       "fetched": "2026-11-12",
-      "note": "Version corrected on 2026-11-18 from the placeholder 0.1.0 to the version of the source tree this build belongs to."
+      "note": "Version corrected on 2026-11-18 from the placeholder 0.1.0 to the version of the source tree this build belongs to.",
+      "held": "the 2026-12-09 rebuild of 0.0.1 (OpenPlayground head build) panics at start: std::time is not available in the browser build"
     },
     {
       "app": "textcraft",
       "version": "0.0.0",
       "dir": "textcraft-web-0.0.0",
-      "bytes": 6391110,
-      "source": "local: versions/independent",
-      "fetched": "2026-11-12",
-      "note": "Version corrected on 2026-11-18 from the placeholder 0.1.0 to the version of the source tree this build belongs to."
+      "bytes": 6391658,
+      "source": "https://github.com/daijro/OpenPlayground/releases/download/builds/notepad-head-d604d99-b8c5a6f9.zip",
+      "fetched": "2026-12-09",
+      "upstream": "https://github.com/cmspeedau/NoteCraft/commit/d604d9982077cc58b25f4c8fc7362f8ad79baed9"
     },
     {
       "app": "texturecraft",
-      "version": "0.6.1",
-      "dir": "texturecraft-web-0.6.1",
-      "bytes": 20744041,
-      "source": "local: versions",
-      "fetched": "2026-11-12"
+      "version": "0.7.2",
+      "dir": "texturecraft-web-0.7.2",
+      "bytes": 11800787,
+      "source": "https://github.com/storytold/texturecraft/releases/tag/v0.7.2",
+      "fetched": "2026-12-09"
     },
     {
       "app": "tracedraw",
-      "version": "0.50.0",
-      "dir": "tracedraw-web-0.50.0",
-      "bytes": 41102014,
+      "version": "0.59.0",
+      "dir": "tracedraw-web-0.59.0",
+      "bytes": 48412380,
       "source": "https://tracedraw.github.io/tracedraw/",
-      "fetched": "2026-11-21"
+      "fetched": "2026-12-09"
     },
     {
       "app": "transit",
-      "version": "0.7.0",
-      "dir": "transit-web-0.7.0",
-      "bytes": 21671951,
-      "source": "local: versions/independent",
-      "fetched": "2026-11-12",
-      "note": "Version corrected on 2026-11-18 from the placeholder 0.1.0 to the version of the source tree this build belongs to."
+      "version": "0.3.2",
+      "dir": "transit-web-0.3.2",
+      "bytes": 21817124,
+      "source": "https://github.com/daijro/OpenPlayground/releases/download/builds/transit-head-265cd59-a479f2d6.zip",
+      "fetched": "2026-12-09",
+      "upstream": "https://github.com/transit-audio/transit/commit/265cd597f4b5928ef6a9f23ba2958c543e4ada88"
     },
     {
       "app": "vectorcraft",
-      "version": "0.24.1",
-      "dir": "vectorcraft-web-0.24.1",
-      "bytes": 104369846,
-      "source": "local: versions",
-      "fetched": "2026-11-12"
+      "version": "0.25.3",
+      "dir": "vectorcraft-web-0.25.3",
+      "bytes": 199345181,
+      "source": "https://github.com/storytold/vectorcraft/releases/tag/v0.25.3",
+      "fetched": "2026-12-09"
     }
   ]
 }

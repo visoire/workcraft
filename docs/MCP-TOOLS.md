@@ -87,7 +87,8 @@ project tools.
 
 | App | Without its window (headless) | With its window (`--control <port>`) |
 | :--- | :--- | :--- |
-| WordCraft, GridCraft, DeckCraft, DesignCraft | `<app>-cli mcp` | `mcp --connect <port>` (WordCraft only with its key file) |
+| WordCraft | `mcp --automation-read-root ~ --automation-write-root ~` (required since 0.21.0) | the same: `--connect` is ignored since 0.21.0, the CLI finds the open window itself |
+| GridCraft, DeckCraft, DesignCraft | `<app>-cli mcp` | `mcp --connect <port>` |
 | SoundCraft | `mcp --demo` | `mcp --connect <port>` |
 | PdfCraft | `mcp --compact` | none |
 | PhotoCraft, FigCraft | `mcp --automation-read-root ~ --automation-write-root ~` | FigCraft: `mcp --attach <port>` |
@@ -96,11 +97,16 @@ project tools.
 | MailCraft | `mcp` (an empty mailbox) | `mcp --connect 127.0.0.1:7991` |
 | TextureCraft, MaterialCraft | `mcp --automation-read-root ~ --automation-write-root ~` | `mcp --bridge <port>` (7992, 7993) |
 | SolidCraft | `mcp --headless` | `mcp --connect 127.0.0.1:7994` |
-| AniCraft | `mcp` | none |
+| AniCraft | `mcp --automation-read-root ~ --automation-write-root ~` (required since 0.3.0) | `mcp --bridge <port> --automation-read-root ~ --automation-write-root ~` (9878) |
 | Craft Anything | `mcp --restricted` (machine-acting tools off) | none |
 
 The control ports are the defaults of `src/server/craft.ts`; a key file written by a running app (`control-key.local-<port>`) wins.
 MailCraft, TextureCraft, MaterialCraft, SolidCraft, AniCraft and Craft Anything follow the flags in their own `apps/<app>-cli` sources; none was run live from here.
+The flags of all 19 were checked again against the CLI sources of the versions of 0.1.0-alpha.7, and the
+installed ones were started with a real MCP handshake (initialize, tools/list). Two changed: WordCraft 0.21.0 and AniCraft 0.3.0
+refuse `mcp` without both automation roots (WordCraft also ignores `--connect` now), and AniCraft's window takes a live bridge on 9878
+(`--bridge` is marked as going in a later release, when the ArtCraft Launcher's AI agents switch lets plain `mcp` find the window).
+GridCraft, MailCraft, SolidCraft and Craft Anything refuse the root flags, so they are not given them.
 
 ## Reliability of external servers
 

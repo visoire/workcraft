@@ -37,7 +37,7 @@ Do you only want to try it? Open [workcraft.cc/app](https://workcraft.cc/app/): 
 3. **Start WorkCraft.** `npm run dev` for development or `npm run build` and `npm start` for production.
 4. **Open WorkCraft.** Go to `http://localhost:5175/`. Your own empty project opens. Import your files, or press **Load sample data** to open a separate sample project with a document, a spreadsheet, slides and a PDF.
 5. **Pick a model.** Settings, AI models: add an API key, your own endpoint, or start Ollama for fully local work.
-6. **Install the other apps (optional).** The repository holds the four office apps. `npm run apps:fetch` lists the other apps and `npm run apps:fetch -- --yes` installs their official web builds (about 1.5 GB; they come from their own repositories under their own licences). Until then their panels say "No web build here yet".
+6. **Install the apps.** The repository holds no app builds (two office engines are over GitHub's 100 MB file limit). `npm run apps:fetch` lists them and `npm run apps:fetch -- --yes` installs all 44: the four office apps at the versions WorkCraft pins, checked byte for byte, and the official web builds of the others (about 1.5 GB; they come from their own repositories under their own licences). Until then their panels say "No web build here yet".
 :::
 
 ```sh

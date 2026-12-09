@@ -1,6 +1,6 @@
 {
   "name": "workcraft",
-  "version": "0.1.0-alpha.6",
+  "version": "0.1.0-alpha.7",
   "private": true,
   "description": "WorkCraft: a unified local-first workspace for documents, spreadsheets, presentations and PDFs, with a private AI assistant (local models via Ollama, or your own API keys) that works across every file.",
   "license": "MIT OR Apache-2.0",

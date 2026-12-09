@@ -31,11 +31,11 @@
 </p>
 <p align="center"><sub>The sample project and the empty AI assistant (no model is set up yet), one app at a time: WordCraft and GridCraft, and the welcome page. Screenshots of the real workspace.</sub></p>
 
-> **Alpha software.** This is an alpha (`0.1.0-alpha.6`, after the first public alpha `0.1.0-alpha.1`); there is no stable release yet. Expect bugs, and expect settings and data formats to change between alphas. iPadOS support is built and lightly tried on a real iPad (touch and tap and hold work), but not verified widely. [Report what you find](https://github.com/visoire/workcraft/issues/new/choose).
+> **Alpha software.** This is an alpha (`0.1.0-alpha.7`, after the first public alpha `0.1.0-alpha.1`); there is no stable release yet. Expect bugs, and expect settings and data formats to change between alphas. iPadOS support is built and lightly tried on a real iPad (touch and tap and hold work), but not verified widely. [Report what you find](https://github.com/visoire/workcraft/issues/new/choose).
 
 Developers have long had editors where code, a terminal and the file tree sit side by side in one window. Everyone else still juggles separate heavy applications, loose browser tabs and cloud accounts that keep their files hostage. WorkCraft brings the single-window way of working to every kind of work: documents, spreadsheets, presentations and PDFs, but also photos, vector art, video, audio, music, design, 3D and CAD, in ready-made workspaces with dozens of open-source apps (44 at the time of writing). Your files live in a folder you own, an AI assistant you control works across all of them, and nothing leaves your computer unless you decide it should.
 
-Version **0.1.0-alpha.6** (alpha), licensed **MIT OR Apache-2.0**. Runs on Windows, macOS and Linux, and on iPadOS with Apple Pencil.
+Version **0.1.0-alpha.7** (alpha), licensed **MIT OR Apache-2.0**. Runs on Windows, macOS and Linux, and on iPadOS with Apple Pencil.
 
 | | |
 | :--- | :--- |
@@ -104,8 +104,8 @@ a public collection of independent apps (see SOURCES.md), each with its own lice
 
 A first-run onboarding (a welcome, the workspace, and whether files also go to a cloud) asks where to start before anything loads; the grid button on the rail opens the launcher (the apps of the workspace, your recent files,
 Keep these apps offline) and lets you switch. The files stay in the project, so the same file opens in every app that reads its type
-(Open with in the tree). A link such as `/?ecosystem=imaging` opens a workspace directly. The four office apps ship with the
-repository; all 40 remaining apps have web builds installed and registered in `public/web-builds.json` (44 of 44 total), in `versions/`: the four office web builds at the top (the only ones in this repository), the installed web builds of the other apps in `versions/web-builds/`, Rust source trees in `versions/<origin>/` (`artcraft`, `community`, `independent`) and, in `versions/zip/<origin>/`, only archives that no folder holds (a previous version kept for rollback). Nothing is kept twice; [docs/UPDATING.md](docs/UPDATING.md) has the layout.
+(Open with in the tree). A link such as `/?ecosystem=imaging` opens a workspace directly. No web build is kept in the
+repository (two engines are over GitHub's 100 MB file limit): `npm run apps:fetch -- --yes` installs all 44, the four office apps at the versions `public/releases.json` pins and the 40 others as registered in `public/web-builds.json`, in `versions/`: the four office web builds at the top, the installed web builds of the other apps in `versions/web-builds/`, Rust source trees in `versions/<origin>/` (`artcraft`, `community`, `independent`) and, in `versions/zip/<origin>/`, only archives that no folder holds (a previous version kept for rollback). Nothing is kept twice; [docs/UPDATING.md](docs/UPDATING.md) has the layout.
 `npm run versions` shows which version of every app is where and, with `--remote`, what GitHub has newer. `npm run apps:import` copies web builds from `versions/` into `public/<app>/`, patches known upstream browser issues (`scripts/patch-apps.mjs`), and writes `public/web-builds.json`.
 MailCraft 0.13.0 (0.12.0's web build panicked in the browser; 0.13.0 does not), SolidCraft 0.44.1, SubCraft 0.4.3, TraceDraw 0.48.0, NoteCraft 0.0.14, OxyBrush 4.0.0-beta.16, Picasso Suite 0.8.0, ProCraft 0.0.6-beta, Honeydew 0.5.3 and Paint.RS 0.7.3 start cleanly with WorkCraft's runtime shims and WebGPU/WebGL2 fallback. Lemon Studio needs cross-origin isolation. Details, update steps and what is verified: [docs/ECOSYSTEMS.md](docs/ECOSYSTEMS.md).
 ## AI, built in
@@ -285,10 +285,10 @@ The accents appear only on app marks. Surfaces are monochrome: warm light paper 
 
 | App | Version | Released | Web build (`versions/`) | Web zip (`versions/zip/`) | Windows portable x64 / ARM64 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **WordCraft** | `0.18.1` | 2026-11-12 | `wordcraft-web-0.18.1/` (58.5 MB) | 21.5 MB | 112.5 / 109.2 MB |
-| **GridCraft** | `0.19.1` | 2026-11-12 | `gridcraft-web-0.19.1/` (25.4 MB) | 9.2 MB | 49.7 / 47.8 MB |
-| **DeckCraft** | `0.18.1` | 2026-11-12 | `deckcraft-web-0.18.1/` (31.9 MB) | 11.4 MB | 99.6 / 96.7 MB |
-| **PdfCraft** | `0.21.1` | 2026-11-12 | `pdfcraft-web-0.21.1/` (73.0 MB) | 32.8 MB | 117.4 / 112.3 MB |
+| **WordCraft** | `0.21.0` | 2026-12-09 | `wordcraft-web-0.21.0/` (121.7 MB) | 42.0 MB | 166.6 / 158.5 MB |
+| **GridCraft** | `0.20.0` | 2026-11-29 | `gridcraft-web-0.20.0/` (37.3 MB) | 13.8 MB | 60.2 / 57.7 MB |
+| **DeckCraft** | `0.20.0` | 2026-11-28 | `deckcraft-web-0.20.0/` (37.1 MB) | 13.5 MB | 106.0 / 102.2 MB |
+| **PdfCraft** | `0.23.2` | 2026-12-02 | `pdfcraft-web-0.23.2/` (126.5 MB) | 47.2 MB | 158.1 / 150.2 MB |
 
 `public/releases.json` is the one place release data lives. The build, the dev server and the workspace registry read it; `tests/server/releases.test.ts` checks this table, the service worker and the web builds against it. Every web build is unmodified upstream. DeckCraft 0.9.0 needed a startup fix ([storytold/deckcraft#959](https://github.com/storytold/deckcraft/issues/959)); DeckCraft 0.11.1 and every later build no longer do, so `releases.json` lists no patches. `scripts/patch-apps.mjs` stays for a future build that needs one.
 
@@ -383,7 +383,7 @@ src/server/               Hono backend: index.ts (routes, CSP), ai.ts, tools.ts,
 src/core/                 shared without DOM or Node: search, sync, Markdown, BPE tokenizer
 src/styles/               tokens.css, base.css, workspace.css, tools.css
 public/                   craft-theme.js and craft-frame.js (run inside the apps), sw.js, releases.json
-versions/                 the four engine web builds (wordcraft-web-*, ... tracked byte for byte, see .gitattributes); other web builds are fetched, not tracked
+versions/                 web builds, fetched by npm run apps:fetch (the four office builds at the root, byte for byte, the others in web-builds/); not tracked
 scripts/                  dev.mjs, copy-apps.mjs, patch-apps.mjs, precache.mjs, check-clean.mjs, ...
 tests/                    server/*.test.ts (node:test via tsx), e2e.mjs, e2e-features.mjs, e2e-ipad.mjs
 ```

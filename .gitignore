@@ -41,13 +41,10 @@ playwright-report/
 
 # ---------------------------------------------------------------------------
 # Release archives (too large for Git). versions/ holds, flat, the Rust source trees (<app>-<ver>/), the web builds
-# (<app>-web-<ver>/), their zips (zip/) and the installed builds of the other apps (web-builds/). Only the four office web
-# builds named in public/releases.json are tracked; everything else stays local (npm run apps:import / apps:fetch fill it).
+# (<app>-web-<ver>/), their zips (zip/) and the installed builds of the other apps (web-builds/). None of it is tracked, the
+# four office web builds included (WordCraft 0.21.0 and PdfCraft 0.23.2 each have a wasm file over GitHub's 100 MB limit):
+# public/releases.json pins their versions and `npm run apps:fetch -- --yes` installs all 44 apps on a fresh clone.
 /versions/*
-!/versions/wordcraft-web-*/
-!/versions/gridcraft-web-*/
-!/versions/deckcraft-web-*/
-!/versions/pdfcraft-web-*/
 
 # Protected brand assets and original logos of the engines
 docs/brand/

@@ -22,7 +22,7 @@ If you were told "update all apps", do section 2 only. If you were told "add app
 | The list of apps, who makes them, licence, file types, iPad traits, how a build is obtained | `src/ecosystems/catalog.json` (and `CRAFT_IDS` in `src/ecosystems/catalog.ts`) | you, by hand | yes |
 | Release data of the four **office** apps (WordCraft, GridCraft, DeckCraft, PdfCraft): version, date, web folder, zip size, Windows downloads | `public/releases.json` | you, by hand | yes |
 | Web builds of **every other app**: version, folder, source, fixes | `public/web-builds.json` | `scripts/fetch-apps.mjs` (never by hand) | yes (the manifest) |
-| The source folders and web builds you were given or downloaded | `versions/{artcraft,community,independent}/` and `versions/web-builds/` | you, or the user | only the four office web builds |
+| The source folders and web builds you were given or downloaded | `versions/{artcraft,community,independent}/` and `versions/web-builds/` | you, or the user | no |
 | The installed copies of the non-office web builds | `versions/web-builds/<app>-web-<ver>/` | `npm run apps:import` / `apps:fetch` | no (git-ignored) |
 | Icons | `public/assets/logos/<id>.webp` (office), `public/assets/craft/<id>.png` (all others, 128 px) | you | yes |
 | The service worker's cache name for the office apps | `const APPS = 'workcraft-apps-vN'` in `public/sw.js`, and `appsCache` in `public/releases.json` | you, by hand | yes |
@@ -33,7 +33,7 @@ If you were told "update all apps", do section 2 only. If you were told "add app
 
 ```
 versions/
-  <app>-web-<ver>/             web builds of the four office apps (tracked)
+  <app>-web-<ver>/             web builds of the four office apps (not tracked; pinned in public/releases.json, installed by apps:fetch)
   web-builds/<app>-web-<ver>/  installed, patched web builds of the other 40 apps (not tracked)
   artcraft/<app>-<ver>/        Rust source trees of ArtCraft apps (not tracked)
   community/<app>-<ver>/       Rust source trees of Community apps (not tracked)
@@ -47,10 +47,12 @@ duplicates another, after checking that the other one is complete (the same file
 app that was just updated (the rollback), or a build that was never installed. The source tree of an app and its web build are different things (code, and what the
 browser runs), not duplicates.
 
-- `import` and `fetch` copy or download into `versions/web-builds/` and never touch the office folders at the root. Rollback of an office app is Git (the old folder
-  is in the history); of any other app, the zip of the previous version in `zip/`, or `apps:fetch` with the old release (see Rollback).
-- The four office apps are served **directly** from `versions/<app>-web-<ver>/` (`officeWebDir()` in `scripts/releases.mjs`) and
-  tracked in Git byte for byte (`.gitattributes`: `/versions/** -text`, because their `index.html` carries Subresource Integrity hashes).
+- `import` and `fetch` put the other apps into `versions/web-builds/` and the office apps into `versions/<app>-web-<ver>/`, exactly the build `public/releases.json`
+  names. Rollback of an office app is the old `releases.json` from Git plus `apps:fetch` for that app; of any other app, the zip of the previous version in `zip/`, or
+  `apps:fetch` with the old release (see Rollback).
+- The four office apps are served **directly** from `versions/<app>-web-<ver>/` (`officeWebDir()` in `scripts/releases.mjs`), installed byte for byte (host files and
+  licences kept, because their `index.html` carries Subresource Integrity hashes). Since 2026-12 they are **not tracked in Git**: WordCraft 0.21.0 and PdfCraft 0.23.2
+  each have a wasm file over GitHub's 100 MB limit. A fresh clone runs `npm run apps:fetch -- --yes` once, which installs all 44 apps.
 - Not an app of the catalog: `artcraft-launcher-web-*` (it installs desktop apps; it edits nothing). The importer lists it and skips it.
 
 ### Three ways a web build reaches the workspace (`channel` in `catalog.json`)
@@ -100,7 +102,8 @@ Work in this order. Do not skip step 1 or step 9.
    - change `appsCache` in the same file **and** `const APPS` in `public/sw.js` (next number) and the comment above it: the old
      WebAssembly caches must leave the devices;
    - the README table "App releases" (`README.md`): version, date, folder size, zip size, Windows sizes. `tests/server/releases.test.ts` checks every cell;
-   - `.gitignore` already tracks `/versions/<app>-web-*/` for the four apps; check that no file is over 100 MB (`npm run check:clean` warns from 50 MB).
+   - install the builds `releases.json` now names: `npm run apps:fetch -- --yes --force --app wordcraft,gridcraft,deckcraft,pdfcraft` (or `npm run apps:import -- --yes --app <id> --from <folder with the zips>`). The zip size is checked against `webZipBytes`,
+     the sha256 against GitHub, and the zip is kept in `versions/zip/artcraft/` for the downloads page. Nothing of `versions/` is tracked.
 4. **All other apps**:
    ```bash
    npm run apps:import                                # list what versions/ holds and what would be copied
@@ -260,7 +263,7 @@ Then **look at it**:
 - `weight` decides the stage at the start and the start timeout (`stage-by-weight`, `start-timeout-by-weight`): set it truthfully, an iPad opens at most 4 points (light 1, medium 2, heavy 3) of apps by itself. Check that the launcher offers an app the stage skipped.
 - `npm run test:ipad` (Playwright WebKit at iPad sizes) must stay green; a skipped check is not a pass, say which one was skipped and why.
 - Audio apps need a tap before sound (`audio-unlock`, and the panel says so, `audio-hint`); shared-memory apps need the isolation switch (HTTPS or localhost plus the service worker).
-- Desktop: the optional desktop CLI (`<id>-cli`) is found in Program Files, Applications and the PATH; with `--control <port>` the AI drives the open window.
+- Desktop: the optional desktop CLI (`<id>-cli`) is found in Program Files (also `Program Files\ArtCraft\<App>`, the ArtCraft Launcher's folder), Applications and the PATH; with `--control <port>` the AI drives the open window.
 
 ---
 
@@ -280,8 +283,8 @@ Then **look at it**:
 
 ### Rollback
 
-- **Office app**: put the old values back in `public/releases.json` (the old `versions/<app>-web-<old>/` folder is still there), restore the old `appsCache` / `APPS` name **with a new number**
-  (never reuse a cache name), rebuild. Or `git checkout -- public/releases.json public/sw.js README.md` if nothing else changed.
+- **Office app**: put the old values back in `public/releases.json`, restore the old `appsCache` / `APPS` name **with a new number**
+  (never reuse a cache name), run `npm run apps:fetch -- --yes --force --app <id>` (it installs the old build again and removes the newer folder), rebuild.
 - **Any other app**: `apps:fetch` and `apps:import` delete the app's older folders under `versions/web-builds/` after the new one is complete. To go back, unzip the old `versions/zip/<origin>/<id>-web-<old>.zip` into a folder of its own and import it: `npm run apps:import -- --yes --app <id> --from <folder that holds only the old <id>-web-<old>/>`, and
   restore the old line of `public/web-builds.json` if you use Git (`git checkout -- public/web-builds.json` plus the import).
 - **A broken catalog change**: `git diff src/ecosystems/catalog.json src/ecosystems/catalog.ts` and revert the hunks; `npm test` tells you what disagrees.

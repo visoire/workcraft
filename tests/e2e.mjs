@@ -270,7 +270,8 @@ try {
   await ta.fill('');
   await ta.pressSequentially('@Sample', { delay: 20 });
   await page.waitForSelector('.mention-pop:not([hidden]) .mention-item');
-  const atProject = await page.locator('.mention-item').allInnerTexts();
+  // the project list arrives after the first items: wait for it instead of reading the first paint
+  const atProject = (await waitFor(async () => { const l = await page.locator('.mention-item').allInnerTexts(); return l.some((t) => /Sample project/.test(t)) && l; }, 5000)) || (await page.locator('.mention-item').allInnerTexts());
   check('1d: @ suggests projects', atProject.some((t) => /Sample project/.test(t) && /Project/.test(t)));
   await ta.fill('');
   await ta.pressSequentially('/', { delay: 20 });
@@ -522,8 +523,8 @@ try {
   const boxStyle = () => box.evaluate((b) => ({ checked: b.checked, appearance: getComputedStyle(b).appearance, mark: getComputedStyle(b, '::before').transform, mask: getComputedStyle(b, '::before').maskImage || getComputedStyle(b, '::before').webkitMaskImage, bg: getComputedStyle(b).backgroundColor }));
   const off = await boxStyle();
   await box.click();
-  await page.waitForTimeout(250);
-  const on = await boxStyle();
+  // the check mark scales in: read it once the transition has ended
+  const on = (await waitFor(async () => { const s = await boxStyle(); return /^matrix\(1, 0, 0, 1,/.test(s.mark) && s.bg === 'rgb(51, 92, 255)' && s; }, 3000)) || (await boxStyle());
   await box.click();
   await page.waitForTimeout(250);
   const offAgain = await boxStyle();
@@ -1042,8 +1043,8 @@ try {
       const o = { bubbles: true, cancelable: true, pointerId: 77, pointerType: 'touch', isPrimary: true, clientX: r.left + 6, clientY: r.top + 6 };
       t.dispatchEvent(new PointerEvent('pointerdown', o));
     }, gid);
-    await page.waitForTimeout(800);
-    items = await menuItems();
+    // the timer is 520 ms; an engine that has just restarted can hold the main thread longer, so wait for the menu
+    items = (await waitFor(async () => { const m = await menuItems(); return m.length ? m : null; }, 5000)) || [];
     await ws((id) => { const t = document.querySelector(`.panel[data-id="${id}"] .panel-head .panel-name`); const r = t.getBoundingClientRect(); t.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 77, pointerType: 'touch', isPrimary: true, clientX: r.left + 6, clientY: r.top + 6 })); }, gid);
     check('11h: a long press with a finger opens the panel menu', wanted.every((w) => items.some((i) => w.test(i))), JSON.stringify(items));
     await closeMenu();

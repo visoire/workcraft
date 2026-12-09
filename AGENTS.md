@@ -205,8 +205,8 @@ public/
   releases.json            single source of release data of the four office apps; web-builds.json is the same for the other apps (written by apps:fetch / apps:import)
   assets/                  icons, logos (.webp), sounds, tokenizers/deepseek-v4.bin
 versions/                  organized by origin: artcraft/, community/, independent/ (Rust source trees), web-builds/<app>-web-<ver>/ (every installed web build),
-                           and zip/{artcraft,community,independent}/ (source and web release archives). Only the four office web builds
-                           (wordcraft-web-*, gridcraft-web-*, deckcraft-web-*, pdfcraft-web-*) are tracked in git, byte for byte (.gitattributes -text)
+                           and zip/{artcraft,community,independent}/ (source and web release archives). The four office web builds
+                           (wordcraft-web-*, gridcraft-web-*, deckcraft-web-*, pdfcraft-web-*) are installed byte for byte by apps:fetch, pinned in public/releases.json; nothing in versions/ is tracked in git
 scripts/
   dev.mjs                  backend (tsx --watch-path=src) plus Vite (--lan, --https)
   lan-cert.mjs             npm run lan:cert: HTTPS certificate for the home network with mkcert

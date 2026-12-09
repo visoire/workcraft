@@ -59,7 +59,7 @@ test('Catalog: origin, licence and channel are set, community apps are marked, e
   assert.deepEqual(APPS.filter((a) => a.channel === 'pages').map((a) => a.id), ['tracedraw', 'subcraft'], 'the two apps deployed on GitHub Pages');
   assert.equal(appById('lightcraft-classic')!.repo, 'emmertex/chromaforge', 'LightCraft Classic moved to its new repository');
   assert.match(appById('lightcraft-classic')!.asset!, /chromaforge-web/);
-  assert.equal(APPS.filter((a) => a.channel === 'source').length, 18, '25 community apps: 5 with a release zip, 2 on GitHub Pages, 18 only built from source');
+  assert.equal(APPS.filter((a) => a.channel === 'source').length, 17, '25 community apps: 6 with a release zip (NoteCraft since 0.0.31), 2 on GitHub Pages, 17 only built from source');
 });
 
 test('Catalog: lookupApp reads names with spaces and dots, and never guesses between two apps', () => {

@@ -38,8 +38,8 @@ All 44 apps are grouped into ecosystems (`src/ecosystems/catalog.json`): all 40 
 | [storytold/texturecraft](https://github.com/storytold/texturecraft) | TextureCraft, 3D textures (web build) |
 | [storytold/materialcraft](https://github.com/storytold/materialcraft) | MaterialCraft, procedural materials (web build) |
 | [tangency-labs/solidcraft](https://github.com/tangency-labs/solidcraft) | SolidCraft, 3D CAD, made by tangency-labs, not by the ArtCraft team (the web build asset is named `solidcraft-web-<version>.zip`; the `storytold/solidcraft` repository does not exist) |
-| [UCS-Care-Group/mailcraft](https://github.com/UCS-Care-Group/mailcraft) | MailCraft, mail (community app; the workspace runs its 0.13.0 web build; the 0.12.0 web build panicked in the browser on std::time, 0.13.0 does not, see CHANGELOG) |
-| [storytold/anicraft](https://github.com/storytold/anicraft) | AniCraft, 2d animation (source tree only, no web build yet) |
+| [UCSLabs/mailcraft](https://github.com/UCSLabs/mailcraft) (earlier `UCS-Care-Group/mailcraft`, moved) | MailCraft, mail (community app; the workspace runs its 0.17.0 web build; the 0.12.0 web build panicked in the browser on std::time, 0.13.0 and later do not, see CHANGELOG) |
+| [storytold/anicraft](https://github.com/storytold/anicraft) | AniCraft, 2d animation (its releases carry no web zip; the web build is the OpenPlayground build of its own browser target, see below) |
 | [storytold/craft-anything](https://github.com/storytold/craft-anything) | Craft Anything, reverse engineering |
 
 ### Community apps of OpenPlayground
@@ -49,24 +49,32 @@ These 25 apps are not made by the ArtCraft team. The list, the repositories, the
 open source and free to use, but no licence file was found at its root, in the repository or in the local copy, so the licence of OpenPlayground's own
 files is to be confirmed. What is used here is data about the apps: names, repositories, licence ids, file-type lists and the apps' own icons). Each app keeps its own licence: ten are **GPL-3.0**.
 WorkCraft does not copy or link any of their code; `npm run apps:fetch` downloads the web build the repository publishes onto the user's machine
-(never into Git), and the launcher shows the licence. Nothing has been downloaded for them yet. Their names are their own; the products they are
+(never into Git), and the launcher shows the licence. Their names are their own; the products they are
 alternatives to are trademarks of their owners and are not used here.
+
+**Web builds of the apps marked "built from source only".** Most of these repositories have no browser build of their own. Their web builds are the ones
+OpenPlayground builds from each repository's newest commit and publishes in the `builds` release of
+[daijro/OpenPlayground](https://github.com/daijro/OpenPlayground/releases/tag/builds) (`scripts/build.mjs` there; the browser port of each app is a
+patch set in its `patches/<slug>.yaml` and `patches/<slug>/`, under that app's own licence). WorkCraft installs those zips unchanged
+(`npm run apps:import`, sha256 checked against GitHub) and records the zip and the upstream commit in `public/web-builds.json` (`source`, `upstream`).
+Some carry OpenPlayground's live-editing crate (`patches/live/kit`); it stays inert until OpenPlayground's own shell connects, which never happens
+inside WorkCraft, so it makes no network request here. The folder is named with the version in the upstream `Cargo.toml` of the built commit.
 
 | Repository | App | Licence | Web build |
 | :--- | :--- | :--- | :--- |
-| [tracedraw/tracedraw](https://github.com/tracedraw/tracedraw) | TraceDraw, vector drawing | MIT OR Apache-2.0 | built from source only |
+| [tracedraw/tracedraw](https://github.com/tracedraw/tracedraw) | TraceDraw, vector drawing | MIT OR Apache-2.0 | GitHub Pages (mirrored) |
 | [emmertex/chromaforge](https://github.com/emmertex/chromaforge) (earlier `emmertex/lightcraft-classic`, renamed) | LightCraft Classic, raw catalog | MIT | web zip from the releases (`chromaforge-web-<version>.zip`) |
 | [aliasfoxkde/FireCraft](https://github.com/aliasfoxkde/FireCraft) | FireCraft, screen graphics | MIT OR Apache-2.0 | web zip from the releases |
 | [replicraft/PaintCraft](https://github.com/replicraft/PaintCraft) | PaintCraft, simple paint | MIT | built from source only |
 | [daijro/paint.rs](https://github.com/daijro/paint.rs) | Paint.RS, image editing | GPL-3.0-or-later | web zip from the releases |
-| [artcraft-android/procraft](https://github.com/artcraft-android/procraft) | ProCraft, digital painting | MIT OR Apache-2.0 | built from source only |
+| [bearcraft-studios/procraft](https://github.com/bearcraft-studios/procraft) (earlier `artcraft-android/procraft`, moved) | ProCraft, digital painting | MIT OR Apache-2.0 | built from source only |
 | [asad-albadi/PixelCraft](https://github.com/asad-albadi/PixelCraft) | PixelCraft, pixel art | MIT | built from source only |
-| [AlienTechSoftware/notecraft](https://github.com/AlienTechSoftware/notecraft) | NoteCraft, notebooks | MIT OR Apache-2.0 | built from source only |
+| [AlienTechSoftware/notecraft](https://github.com/AlienTechSoftware/notecraft) | NoteCraft, notebooks | MIT OR Apache-2.0 | web zip from the releases (since 0.0.31) |
 | [cmspeedau/NoteCraft](https://github.com/cmspeedau/NoteCraft) | TextCraft, text | MIT | built from source only |
 | [NibrasAz7/matcraft](https://github.com/NibrasAz7/matcraft) | MatCraft, maths | MIT OR Apache-2.0 | built from source only |
 | [fabox-os/Picasso-Suite](https://github.com/fabox-os/Picasso-Suite) | Picasso Suite, video editing | GPL-3.0-or-later | built from source only |
 | [FedyaLight/align](https://github.com/FedyaLight/align) | Align, audio sync | GPL-3.0-only | built from source only |
-| [Aalzard/subcraft](https://github.com/Aalzard/subcraft) | SubCraft, 3d painting | MIT OR Apache-2.0 | built from source only |
+| [Aalzard/subcraft](https://github.com/Aalzard/subcraft) | SubCraft, 3d painting | MIT OR Apache-2.0 | GitHub Pages (mirrored) |
 | [erythrofr/ClothCraft](https://github.com/erythrofr/ClothCraft) | ClothCraft, cloth | MIT | built from source only |
 | [YalKouassi/HumanMotionCraft](https://github.com/YalKouassi/HumanMotionCraft) | HumanMotionCraft, character motion | GPL-3.0-or-later | built from source only |
 | [crisprintsstuff/OxyBrush](https://github.com/crisprintsstuff/OxyBrush) | OxyBrush, sculpting | MIT OR Apache-2.0 | built from source only |
@@ -103,7 +111,7 @@ alternatives to are trademarks of their owners and are not used here.
 | [robertdominik618/chatgpt-craft-export](https://github.com/robertdominik618/chatgpt-craft-export) | Browser extension that exports ChatGPT answers to WordCraft and PdfCraft (reference) |
 | [totec448-spec/chat-on-steroids](https://github.com/totec448-spec/chat-on-steroids) | Chat client with MCP support, studied in the `mcp` folder |
 | [wildrcat/filmcraft-ipad](https://github.com/wildrcat/filmcraft-ipad) (FilmCraft for iPad, unofficial), a community build of FilmCraft 0.17.1 for the iPad by wildrcat; MIT OR Apache-2.0 like FilmCraft | The idea and the FilmCraft key table of the **touch keys bar** (`src/ipados/touch-keys.ts`, `src/workspace/touch-keys-ui.ts`): buttons that send the key press a hardware keyboard would, that keep the focus on the editor (`pointerdown` with `preventDefault`), a Shift latch, a bar that docks at the top or the bottom and folds away, Cmd on Apple platforms and Ctrl elsewhere; and the idea of handing a finished export to the iPad share sheet (Save Video, Save to Files, AirDrop), now an action of the "Saved" notice in `src/workspace/panels/craftapp.ts`. Everything was written again for this code base (no file or function copied). **Taken as ideas:** buttons that dispatch `KeyboardEvent`s (`key`, `code`, modifiers) to the canvas, a Shift latch that applies to the next key, Meta on Apple platforms and Ctrl elsewhere (an iPad reports itself as a Mac, so the user agent counts), a bar that docks at the top or the bottom and folds to one button, the list of FilmCraft keys (Space, Cmd K split, Delete, Shift Delete ripple, V and C tools, I and O, = and -), and `navigator.canShare` and `navigator.share` with the exported file. **Not taken, because WorkCraft already has it:** the file picker opened from inside the app's frame loop, the panic overlay, `navigator.storage.persist()`, the WebGL fallback and the service worker. **Not taken, because it does not fit:** the gzip-compressed wasm unpacked with `DecompressionStream`, the link to a music site and the standalone Home Screen manifest of one app. The build itself is FilmCraft 0.17.1; the workspace runs a newer one, so no file of it was used |
-| [artcraft-android/procraft](https://github.com/artcraft-android/procraft) (the source tree in `versions/independent/procraft-0.1.0`, and the older 0.0.5-beta tree) | `crates/core/src/keys.rs`, the shortcut map of ProCraft, read to build the paint key table of the touch keys bar |
+| [bearcraft-studios/procraft](https://github.com/bearcraft-studios/procraft) (earlier `artcraft-android/procraft`; the source tree in `versions/independent/procraft-0.1.0`, and the older 0.0.5-beta tree) | `crates/core/src/keys.rs`, the shortcut map of ProCraft, read to build the paint key table of the touch keys bar |
 | [surfrpt1/procraft](https://github.com/surfrpt1/procraft) (the earlier, separate ProCraft 0.11.0, MIT) | Looked at and not used: a different code base (egui, own `.procraft` file format) that the ArtCraft ProCraft replaced |
 
 ## Protocols, provider SDKs and agent platforms

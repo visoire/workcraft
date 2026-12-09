@@ -236,12 +236,14 @@ climb out of its folder.
 
 `src/server/craft.ts` finds the 19 apps that ship a CLI (WordCraft, GridCraft, DeckCraft, PdfCraft, PhotoCraft, VectorCraft,
 LightCraft, DesignCraft, FilmCraft, EffectCraft, SoundCraft, CADCraft, FigCraft, MailCraft, TextureCraft,
-MaterialCraft, SolidCraft, AniCraft, Craft Anything) by their `<app>-cli` in Program Files, the
+MaterialCraft, SolidCraft, AniCraft, Craft Anything) by their `<app>-cli` in Program Files (also `Program Files\ArtCraft\<App>`, where the ArtCraft Launcher puts most of them), the
 Applications folder and the PATH, and connects `<app>-cli mcp` over stdio. The independent apps of the catalog have no
 CLI; the AI reaches their files through the project and opens them with `open-in-app`. A server that fails to start is retried
 with a growing delay, and a call that finds the connection gone reconnects once (see MCP-TOOLS.md, "Reliability of external servers"). The document suite is on by default, the
 others are switched on in Settings, Craft apps. When the desktop app runs with `--control <port>` (Open in Settings does
 that), its live flag (`--connect`, `--bridge`, `--attach`, per app) drives the open window instead of working on files.
+CLIs that confine an assistant to folders (WordCraft and AniCraft require it, PhotoCraft, FigCraft, TextureCraft and MaterialCraft
+take it) get `--automation-read-root` and `--automation-write-root` set to the home folder; the table is in MCP-TOOLS.md.
 The approval rule for their tools defaults to *read*: reads run freely, changes ask first. Tool cards, the `/` list and
 the team lanes show the app icon (`public/assets/craft/<app>.png`).
 
