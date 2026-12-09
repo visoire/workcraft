@@ -14,6 +14,10 @@ stable. The long internal changelog from before the first public release is not 
 
 ## [Unreleased]
 
+### Added
+
+- **A showcase on GitHub Pages** at <https://visoire.github.io/workcraft/>: the browser version of the newest release with the four office apps, published by `.github/workflows/pages.yml` from the release's `workcraft-web` zip after a checksum check (`gh workflow run pages.yml` after the release files are uploaded). Tried first from a local copy under `/workcraft/`: the workspace starts in browser mode and WordCraft, GridCraft, DeckCraft and PdfCraft open.
+
 ## [0.1.0-alpha.7] - 2026-12-09
 
 ### Changed

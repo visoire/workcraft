@@ -157,6 +157,10 @@ Using Claude Code, Codex, Cursor, Gemini, Antigravity or another assistant that 
 
 Open [workcraft.cc/app](https://workcraft.cc/app/). **All 44 apps and every workspace are there** (Office, Imaging, Paint, Video and Audio, Music, Design, 3D and CAD and more). Nothing is installed and nothing is uploaded: your projects live in your browser, and an AI key you type stays in memory until you reload. The terminal, local models (Ollama) and the desktop Craft apps are not available there; for those, run WorkCraft on your computer. To host the browser version yourself, see [docs/SELF-HOSTING.md](docs/SELF-HOSTING.md).
 
+A showcase of the four office apps (WordCraft, GridCraft, DeckCraft, PdfCraft) runs on GitHub Pages at
+[visoire.github.io/workcraft](https://visoire.github.io/workcraft/): the browser version of the newest release, exactly as its
+`workcraft-web` zip ships it.
+
 ### Run it yourself
 
 You need **Node.js 22 or newer** (reading PDFs on the server needs the `Iterator` global of Node 22). Git is only needed to clone the repository. `node-pty` is optional: with it the terminal is a full terminal; without it, each line runs as a command in PowerShell, cmd.exe or `/bin/sh`.

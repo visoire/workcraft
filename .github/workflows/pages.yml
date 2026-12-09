@@ -1,0 +1,58 @@
+name: pages
+
+# Publishes the browser version of a release on GitHub Pages (https://visoire.github.io/workcraft/), as a showcase of the
+# four office apps (WordCraft, GridCraft, DeckCraft, PdfCraft). It takes the release asset workcraft-web-<version>.zip
+# made by `npm run pack:release`, checks it against the release's SHA256SUMS.txt and publishes it unchanged, so the site
+# is exactly what the release ships. Projects stay in the visitor's browser; nothing is sent to a server of ours.
+#
+# The release workflow creates the release before its files are uploaded, so this one does not start by itself. After
+# `gh release upload` run it once: `gh workflow run pages.yml` (the newest release) or `gh workflow run pages.yml -f tag=v0.1.0-alpha.7`.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish (empty = the newest release)
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the web build of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -z "$TAG" ]; then TAG=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1 --exclude-drafts --json tagName --jq '.[0].tagName'); fi
+          echo "Publishing $TAG"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'workcraft-web-*.zip' --pattern 'SHA256SUMS.txt' --dir dl
+          cd dl
+          grep ' workcraft-web-' SHA256SUMS.txt | sha256sum --check -
+          mkdir ../_site
+          unzip -q workcraft-web-*.zip -d ../_site
+          test -f ../_site/index.html
+          du -sh ../_site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

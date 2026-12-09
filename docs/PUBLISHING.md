@@ -136,6 +136,11 @@ Every release carries files next to the source archives, made by `npm run pack:r
 
 After `update-github.ps1 -Execute` has created the release, add them: `gh release upload v<version> release-assets/* --repo visoire/workcraft`. Release notes link <https://workcraft.cc/app/> for the full browser version.
 
+**GitHub Pages showcase.** <https://visoire.github.io/workcraft/> shows the four office apps. `.github/workflows/pages.yml` takes
+`workcraft-web-<version>.zip` of a release, checks it against the release's `SHA256SUMS.txt` and publishes it unchanged. It does not
+start by itself (the release exists before its files are uploaded): after the upload run `gh workflow run pages.yml --repo visoire/workcraft`
+(the newest release) or add `-f tag=v<version>`. Pages is set to "GitHub Actions" as its source in the repository settings.
+
 **The website** (private repository `visoire/workcraft-home`) is released from its own checkout with `npm run release:site` (a private pre-release that carries the site zip). The server updates itself from it with `scripts/vps-update.sh` (its SETUP.md, "Update from GitHub"). Build the workspace first, so the site contains the new `/app/`.
 
 ## 8. If a secret was committed
